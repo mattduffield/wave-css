@@ -426,6 +426,17 @@
         color-scheme: dark light;
     }
 
+    /* A forced mode (html.light / html.dark, set by wc-theme) is also what the browser draws its own parts in: <dialog>
+       text and background, form controls, date and time icons, scrollbars. With "dark light" alone, a device in dark mode
+       drew a light page's dialogs with white text (go-kart, 2026-12-02). No class (auto) still follows the device. */
+    html.light {
+        color-scheme: light;
+    }
+
+    html.dark {
+        color-scheme: dark;
+    }
+
     body {
         min-block-size: 100%;
         font-family: system-ui, sans-serif;

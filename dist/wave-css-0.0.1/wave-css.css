@@ -387,6 +387,12 @@
     block-size: 100%;
     color-scheme: dark light;
   }
+  html.light {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
   body {
     min-block-size: 100%;
     font-family: system-ui, sans-serif;
