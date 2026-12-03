@@ -11400,6 +11400,16 @@
     .whitespace-nowrap {
         white-space: nowrap;
     }
+    .whitespace-normal {
+        white-space: normal;
+    }
+    /* keeps the line breaks someone typed (e.g. a textarea's text shown back), still wrapping long lines */
+    .whitespace-pre-line {
+        white-space: pre-line;
+    }
+    .whitespace-pre-wrap {
+        white-space: pre-wrap;
+    }
 
     .truncate {
         overflow: hidden;

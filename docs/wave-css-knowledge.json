@@ -3388,6 +3388,12 @@
           "underline",
           "line-through",
           "no-underline"
+        ],
+        "whitespace": [
+          "whitespace-nowrap",
+          "whitespace-normal",
+          "whitespace-pre-line (keeps typed line breaks, still wraps)",
+          "whitespace-pre-wrap"
         ]
       },
       "borders": {

@@ -15590,6 +15590,15 @@
   .whitespace-nowrap {
     white-space: nowrap;
   }
+  .whitespace-normal {
+    white-space: normal;
+  }
+  .whitespace-pre-line {
+    white-space: pre-line;
+  }
+  .whitespace-pre-wrap {
+    white-space: pre-wrap;
+  }
   .truncate {
     overflow: hidden;
     text-overflow: ellipsis;
