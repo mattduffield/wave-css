@@ -28,6 +28,10 @@
  *  every slot; overlapping repeats in a value attribute are merged into the first (slots combined; "all" wins).
  *  `detail-label` (+ optional `detail-placeholder`): a per-chip free-text detail (e.g. Hours) edited under the slot
  *  pills; chips become {value, slots, detail} (detail only when non-empty) and read "Angel · Sun · 7:30–9".
+ *  Per-option color: <option value="Mary" data-color="indigo"> gives that value's chips the `badge-indigo` class
+ *  (editable and readonly chips). Any palette family Wave ships works (indigo, lime, fuchsia, emerald, pink, violet,
+ *  green, slate, sky, amber, ...). An unknown or missing data-color leaves the chip unchanged, the overlap warning
+ *  (badge-warning) still wins on a chip that overlaps, and the keyboard focus ring stays visible on a colored chip.
  *  `readonly-hint`: an extra tooltip line on readonly chips.
  *  No slots (`slots` empty or absent): the editor has no slot section, chips read just the value (+ detail):
  *  "Angel" / "Angel · 7:30–9", and the value is [{value, detail}] (input slots may be omitted or []).
@@ -42,6 +46,8 @@ import { suppressAutofill } from './helper-function.js';
 
 class WcChipPicker extends WcBaseFormComponent {
   static get is() { return 'wc-chip-picker'; }
+  // palette families that have a .badge-<family> pill (--wc-<family>-100 / -300 / -800)
+  static get COLORS() { return ['amber','blue','cyan','emerald','fuchsia','gray','green','indigo','lime','neutral','orange','pink','purple','red','rose','sky','slate','stone','teal','violet','yellow','zinc']; }
 
   static get observedAttributes() {
     return ['name', 'value', 'slots', 'add-label', 'all-label', 'slot-label', 'warn-overlap', 'readonly', 'disabled', 'unique',
@@ -176,6 +182,14 @@ class WcChipPicker extends WcBaseFormComponent {
     return [...this.querySelectorAll(':scope > option')].map(o => ({ value: o.value, label: o.textContent.trim() || o.value }));
   }
 
+  // per-option color: <option data-color="indigo"> -> the chip gets .badge-indigo. Only palette families Wave ships
+  // are accepted; unknown or missing data-color leaves the chip as it is.
+  _colorOf(value) {
+    const o = [...this.querySelectorAll(':scope > option')].find(x => x.value === value);
+    const c = (o && o.getAttribute('data-color') || '').trim().toLowerCase();
+    return WcChipPicker.COLORS.includes(c) ? c : '';
+  }
+
   _labelOf(value) { return this._options().find(o => o.value === value)?.label ?? value; }
 
   _rebuild() {
@@ -261,7 +275,9 @@ class WcChipPicker extends WcBaseFormComponent {
     this._chips.forEach((chip, i) => {
       const el = document.createElement(editable ? 'button' : 'span');
       if (editable) { el.type = 'button'; el.setAttribute('aria-haspopup', 'dialog'); }
-      el.className = 'badge wc-chip-picker-chip' + (overlaps.has(i) ? ' badge-warning wc-chip-picker-overlap' : '');
+      // the overlap warning wins over the option's color
+      const color = overlaps.has(i) ? '' : this._colorOf(chip.value);
+      el.className = 'badge wc-chip-picker-chip' + (overlaps.has(i) ? ' badge-warning wc-chip-picker-overlap' : (color ? ` badge-${color}` : ''));
       el.dataset.index = String(i);
       const text = this._chipText(chip, slots);
       el.textContent = text;

@@ -5979,6 +5979,120 @@
         color: var(--on-accent, var(--wc-on-primary-static, var(--wc-on-primary, var(--primary-color))));
         box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary-color) 45%, transparent);
     }
+    /* Badge color families (additive): .badge-<family> is a light pill, --wc-<family>-100 fill,
+       --wc-<family>-800 text (4.5:1 or better for every family, measured by tests/badge-families-test.py),
+       --wc-<family>-300 inset ring. Same look in light and dark: the palette tokens are static. Same layer
+       and later than .badge, so they win over its background without page CSS. */
+    .badge-amber {
+        background: var(--wc-amber-100);
+        color: var(--wc-amber-800);
+        box-shadow: inset 0 0 0 1px var(--wc-amber-300);
+    }
+    .badge-blue {
+        background: var(--wc-blue-100);
+        color: var(--wc-blue-800);
+        box-shadow: inset 0 0 0 1px var(--wc-blue-300);
+    }
+    .badge-cyan {
+        background: var(--wc-cyan-100);
+        color: var(--wc-cyan-800);
+        box-shadow: inset 0 0 0 1px var(--wc-cyan-300);
+    }
+    .badge-emerald {
+        background: var(--wc-emerald-100);
+        color: var(--wc-emerald-800);
+        box-shadow: inset 0 0 0 1px var(--wc-emerald-300);
+    }
+    .badge-fuchsia {
+        background: var(--wc-fuchsia-100);
+        color: var(--wc-fuchsia-800);
+        box-shadow: inset 0 0 0 1px var(--wc-fuchsia-300);
+    }
+    .badge-gray {
+        background: var(--wc-gray-100);
+        color: var(--wc-gray-800);
+        box-shadow: inset 0 0 0 1px var(--wc-gray-300);
+    }
+    .badge-green {
+        background: var(--wc-green-100);
+        color: var(--wc-green-800);
+        box-shadow: inset 0 0 0 1px var(--wc-green-300);
+    }
+    .badge-indigo {
+        background: var(--wc-indigo-100);
+        color: var(--wc-indigo-800);
+        box-shadow: inset 0 0 0 1px var(--wc-indigo-300);
+    }
+    .badge-lime {
+        background: var(--wc-lime-100);
+        color: var(--wc-lime-800);
+        box-shadow: inset 0 0 0 1px var(--wc-lime-300);
+    }
+    .badge-neutral {
+        background: var(--wc-neutral-100);
+        color: var(--wc-neutral-800);
+        box-shadow: inset 0 0 0 1px var(--wc-neutral-300);
+    }
+    .badge-orange {
+        background: var(--wc-orange-100);
+        color: var(--wc-orange-800);
+        box-shadow: inset 0 0 0 1px var(--wc-orange-300);
+    }
+    .badge-pink {
+        background: var(--wc-pink-100);
+        color: var(--wc-pink-800);
+        box-shadow: inset 0 0 0 1px var(--wc-pink-300);
+    }
+    .badge-purple {
+        background: var(--wc-purple-100);
+        color: var(--wc-purple-800);
+        box-shadow: inset 0 0 0 1px var(--wc-purple-300);
+    }
+    .badge-red {
+        background: var(--wc-red-100);
+        color: var(--wc-red-800);
+        box-shadow: inset 0 0 0 1px var(--wc-red-300);
+    }
+    .badge-rose {
+        background: var(--wc-rose-100);
+        color: var(--wc-rose-800);
+        box-shadow: inset 0 0 0 1px var(--wc-rose-300);
+    }
+    .badge-sky {
+        background: var(--wc-sky-100);
+        color: var(--wc-sky-800);
+        box-shadow: inset 0 0 0 1px var(--wc-sky-300);
+    }
+    .badge-slate {
+        background: var(--wc-slate-100);
+        color: var(--wc-slate-800);
+        box-shadow: inset 0 0 0 1px var(--wc-slate-300);
+    }
+    .badge-stone {
+        background: var(--wc-stone-100);
+        color: var(--wc-stone-800);
+        box-shadow: inset 0 0 0 1px var(--wc-stone-300);
+    }
+    .badge-teal {
+        background: var(--wc-teal-100);
+        color: var(--wc-teal-800);
+        box-shadow: inset 0 0 0 1px var(--wc-teal-300);
+    }
+    .badge-violet {
+        background: var(--wc-violet-100);
+        color: var(--wc-violet-800);
+        box-shadow: inset 0 0 0 1px var(--wc-violet-300);
+    }
+    .badge-yellow {
+        background: var(--wc-yellow-100);
+        color: var(--wc-yellow-800);
+        box-shadow: inset 0 0 0 1px var(--wc-yellow-300);
+    }
+    .badge-zinc {
+        background: var(--wc-zinc-100);
+        color: var(--wc-zinc-800);
+        box-shadow: inset 0 0 0 1px var(--wc-zinc-300);
+    }
     /* Forced-colors / Windows High Contrast drops box-shadow, so the badge outline
        above would vanish — re-assert it with a real border (currentColor follows the
        system text color, keeping every pill delineated). */

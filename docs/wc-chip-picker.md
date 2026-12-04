@@ -35,6 +35,7 @@ and the proof that pickers without them are unchanged).
 | `detail-label` | Turns on a per-chip free-text detail (e.g. `Hours`), edited under the slot pills. See [Detail](#detail). |
 | `detail-placeholder` | Placeholder for the detail input (e.g. `all night, or 6-7:30`). |
 | `readonly-hint` | With `readonly`: an extra last line in each chip's tooltip (e.g. where to edit). |
+| `<option data-color>` | Per-option color, e.g. `data-color="indigo"` → that value's chips get `badge-indigo`. See [Colors](#colors). |
 | `aria-label` | Label of the chip group. Default: the plural of `add-label`'s noun (`Parts`), else `Choices`. |
 
 ## Chips
@@ -97,6 +98,18 @@ Changed Nov 9: unique is now per value + slots overlap, not per value.
 - Repeats in a `value` that overlap are merged into the earlier chip: slots combined in order, "all" wins, the first
   detail kept. Merges chain, and no `change` event fires. Repeats that don't overlap are kept.
 - Without `unique`, behavior is unchanged.
+
+## Colors
+
+`<option value="Alice" data-color="indigo">Alice</option>` gives every chip of that value the `badge-indigo` class,
+editable and readonly alike. Any palette family Wave ships works (see `.badge-<family>` in CLAUDE.md: amber, blue, cyan,
+emerald, fuchsia, gray, green, indigo, lime, neutral, orange, pink, purple, red, rose, sky, slate, stone, teal, violet,
+yellow, zinc).
+
+- An unknown or missing `data-color` leaves the chip exactly as before.
+- The overlap warning (`warn-overlap`, `badge-warning`) still wins on a chip that overlaps.
+- The keyboard focus ring (a 2px `--text-1` outline outside the pill) stays visible on a colored chip.
+- The color is never part of the value JSON; it comes only from the option.
 
 ## Editing
 

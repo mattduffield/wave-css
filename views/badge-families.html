@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" class="h-full theme-midsky light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wave CSS - badge color families</title>
+  <link rel="stylesheet" href="../dist/wave-css.min.css">
+</head>
+<body class="text-sm" style="background: var(--surface-1); color: var(--text-1); margin: 0;">
+  <div id="page-contents" class="p-6 col gap-4" style="max-width: 900px;">
+    <h1 class="text-xl font-bold" style="margin: 0;">Badge color families</h1>
+    <p style="margin: 0;"><code>.badge-&lt;family&gt;</code>: a light pill (<code>--wc-&lt;family&gt;-100</code> fill, <code>-800</code> text, <code>-300</code> ring), the same in light and dark.</p>
+    <div class="row gap-2" style="flex-wrap: wrap;">
+      <button class="btn btn-sm" type="button" id="bf-mode">Toggle light / dark</button>
+      <button class="btn btn-sm" type="button" id="bf-crisp">Toggle crisp</button>
+      <select id="bf-theme" aria-label="Theme"><option>theme-midsky</option><option>theme-royal</option><option>theme-designer</option><option>theme-lemon</option><option>theme-coffee</option><option>theme-high-contrast</option></select>
+    </div>
+    <div class="row gap-2" style="flex-wrap: wrap;" id="bf-grid">
+      <span class="badge badge-amber">amber</span>
+      <span class="badge badge-blue">blue</span>
+      <span class="badge badge-cyan">cyan</span>
+      <span class="badge badge-emerald">emerald</span>
+      <span class="badge badge-fuchsia">fuchsia</span>
+      <span class="badge badge-gray">gray</span>
+      <span class="badge badge-green">green</span>
+      <span class="badge badge-indigo">indigo</span>
+      <span class="badge badge-lime">lime</span>
+      <span class="badge badge-neutral">neutral</span>
+      <span class="badge badge-orange">orange</span>
+      <span class="badge badge-pink">pink</span>
+      <span class="badge badge-purple">purple</span>
+      <span class="badge badge-red">red</span>
+      <span class="badge badge-rose">rose</span>
+      <span class="badge badge-sky">sky</span>
+      <span class="badge badge-slate">slate</span>
+      <span class="badge badge-stone">stone</span>
+      <span class="badge badge-teal">teal</span>
+      <span class="badge badge-violet">violet</span>
+      <span class="badge badge-yellow">yellow</span>
+      <span class="badge badge-zinc">zinc</span>
+    </div>
+    <div class="row gap-2" style="flex-wrap: wrap;">
+      <span class="badge badge-indigo">Alice Ingabire (B-01)</span>
+      <span class="badge badge-success">success</span><span class="badge badge-warning">warning</span><span class="badge badge-danger">danger</span>
+      <span class="badge badge-info">info</span><span class="badge badge-muted">muted</span><span class="badge badge-primary">primary</span><span class="badge">plain</span>
+    </div>
+  </div>
+  <script>
+    const h = document.documentElement;
+    document.getElementById('bf-mode').onclick = () => { const d = h.classList.contains('dark'); h.classList.toggle('dark', !d); h.classList.toggle('light', d); };
+    document.getElementById('bf-crisp').onclick = () => h.classList.toggle('crisp');
+    document.getElementById('bf-theme').onchange = (e) => { [...h.classList].filter(c => c.startsWith('theme-')).forEach(c => h.classList.remove(c)); h.classList.add(e.target.value); };
+  </script>
+  <script type="module" src="../dist/wave-css.min.js"></script>
+</body>
+</html>

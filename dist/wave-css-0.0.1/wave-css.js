@@ -40650,9 +40650,13 @@ var WcOrgChart = class extends WcBaseComponent {
 customElements.define(WcOrgChart.is, WcOrgChart);
 
 // src/js/components/wc-chip-picker.js
-var WcChipPicker = class extends WcBaseFormComponent {
+var WcChipPicker = class _WcChipPicker extends WcBaseFormComponent {
   static get is() {
     return "wc-chip-picker";
+  }
+  // palette families that have a .badge-<family> pill (--wc-<family>-100 / -300 / -800)
+  static get COLORS() {
+    return ["amber", "blue", "cyan", "emerald", "fuchsia", "gray", "green", "indigo", "lime", "neutral", "orange", "pink", "purple", "red", "rose", "sky", "slate", "stone", "teal", "violet", "yellow", "zinc"];
   }
   static get observedAttributes() {
     return [
@@ -40819,6 +40823,13 @@ var WcChipPicker = class extends WcBaseFormComponent {
   _options() {
     return [...this.querySelectorAll(":scope > option")].map((o) => ({ value: o.value, label: o.textContent.trim() || o.value }));
   }
+  // per-option color: <option data-color="indigo"> -> the chip gets .badge-indigo. Only palette families Wave ships
+  // are accepted; unknown or missing data-color leaves the chip as it is.
+  _colorOf(value) {
+    const o = [...this.querySelectorAll(":scope > option")].find((x) => x.value === value);
+    const c = (o && o.getAttribute("data-color") || "").trim().toLowerCase();
+    return _WcChipPicker.COLORS.includes(c) ? c : "";
+  }
   _labelOf(value) {
     return this._options().find((o) => o.value === value)?.label ?? value;
   }
@@ -40907,7 +40918,8 @@ var WcChipPicker = class extends WcBaseFormComponent {
         el2.type = "button";
         el2.setAttribute("aria-haspopup", "dialog");
       }
-      el2.className = "badge wc-chip-picker-chip" + (overlaps.has(i) ? " badge-warning wc-chip-picker-overlap" : "");
+      const color = overlaps.has(i) ? "" : this._colorOf(chip.value);
+      el2.className = "badge wc-chip-picker-chip" + (overlaps.has(i) ? " badge-warning wc-chip-picker-overlap" : color ? ` badge-${color}` : "");
       el2.dataset.index = String(i);
       const text = this._chipText(chip, slots);
       el2.textContent = text;
